@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MALKUZS | Premium Clothing</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 Archivo,sans-serif;color:#141414}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}
+header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #e6e6e6;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 4vw}
+.logo{font-weight:800;font-size:24px;letter-spacing:3px;margin-right:auto}nav{display:flex;gap:6px}nav a{padding:8px 16px;border-radius:30px;font-weight:600}nav a:hover{background:#f0f0f0}nav a.on{background:#141414;color:#fff}
+.cart{position:relative;display:flex;padding:6px}.cart b{position:absolute;top:-4px;right:-6px;background:#141414;color:#fff;border-radius:20px;font-size:11px;padding:0 6px}
+main{max-width:1180px;margin:auto;padding:28px 4vw;min-height:70vh}h1{font-size:clamp(34px,5vw,62px);line-height:1.05;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.two>img{width:100%;height:auto;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px;margin-top:28px}.grid img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#f1f1f1;border-radius:8px}
+button,.btn,input,textarea{font:inherit;padding:10px 18px;border:1px solid #141414;border-radius:6px;background:#fff}button,.btn{cursor:pointer;font-weight:600;display:inline-block}.dark{background:#141414;color:#fff}
+.sizes button{margin:0 6px 6px 0;min-width:52px}s{color:#888;margin-right:8px}
+form input,form textarea{width:100%;margin:5px 0}label input{width:auto;margin-right:8px}.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #eee;padding:10px 0}.row img{width:60px}.row span{flex:1}
+dialog{width:min(400px,92vw);border:0;border-radius:10px;padding:24px}dialog::backdrop{background:#0009}footer{background:#141414;color:#fff;text-align:center;padding:32px}
+@media(max-width:700px){.two{grid-template-columns:1fr;gap:16px}nav{order:3;width:100%;justify-content:center}.grid{grid-template-columns:1fr 1fr;gap:12px}.grid button{padding:8px;width:100%}}
+body{background:#e9e9e9}header{background:#000;color:#fff;border-color:#000}nav a:hover{background:#333}nav a.on{background:#fff;color:#000}header button{background:#000;color:#fff;border-color:#fff}.cart b{background:#fff;color:#000}
+#banner{position:relative;height:clamp(380px,40vw,520px);background:radial-gradient(circle at 75% 50%,#555,#000 65%);color:#fff;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;padding:24px 6vw 40px;opacity:0;visibility:hidden;transition:.6s}.slide.show{opacity:1;visibility:visible}.slide img{width:100%;height:100%;min-height:0;object-fit:contain}.slide div{min-width:0}.slide h1{margin:0}.slide .btn{color:#000}
+#dots{position:absolute;bottom:12px;width:100%;text-align:center}#dots button{width:10px;height:10px;padding:0;margin:0 4px;border-radius:9px;background:#666;border:0}#dots button.dark{background:#fff}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tabs a{background:#000;color:#fff;text-align:center;padding:20px 8px;border-radius:10px;font-weight:800;text-transform:uppercase}
+.grid>div{background:#fff;padding:12px;border-radius:12px;box-shadow:0 4px 16px #0002}.grid h3{margin:10px 0 0}.grid .btn{background:#000;color:#fff}
+footer{text-align:left}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;max-width:1180px;margin:auto}.cols a{display:block}
+@media(max-width:700px){#banner{height:540px}.slide{grid-template-columns:1fr;grid-template-rows:1fr auto;text-align:center}.slide img{order:-1}}
+header{background:#fff;color:#000;border-color:#ddd}header button{background:#fff;color:#000;border-color:#000}.cart b{background:#000;color:#fff}
+#banner{margin:18px 4vw 0;border-radius:18px;background:#000;box-shadow:0 8px 28px #0003}.slide{color:#fff}
+.slide img{width:auto;max-width:100%;height:100%;justify-self:center;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+[hidden]{display:none!important}.slide{padding:0 0 0 6vw}.grid img{background:#d0d0d0}@media(max-width:700px){.slide{padding:0 0 30px}}
+.slide.light{color:#000}.slide.light .btn{background:#000;color:#fff}
+header #av{padding:0;border:0;border-radius:50%;margin-left:6px}#avi{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#side{margin:76px 12px auto auto;width:min(300px,90vw);text-align:center}#side .btn,#side button{display:block;width:100%;margin:8px 0;text-align:center}#big{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:auto}
+</style></head><body>
+<header><a class="logo" href="#home">MALKUZS</a><span style="margin-left:auto"></span><button id="up">Sign up</button><button id="auth">Login</button>
+<a class="cart" href="#cart" aria-label="Cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="count">0</b></a><button id="av" aria-label="My profile" hidden><img id="avi" alt=""></button></header>
+<section id="banner" hidden></section>
+<main id="view"></main>
+<footer><div class="cols"><div><b>MALKUZS</b><br>PREMIUM EVERYDAY WEAR</div><div><b>Shop</b><a href="#collection">Collection</a><a href="#new">New arrivals</a><a href="#cart">Cart</a></div><div><b>Contact us</b><a id="walink">WhatsApp</a>Email, address and Instagram: coming soon</div></div><p style="text-align:center"><small>© <span id="year"></span> MALKUZS. ALL RIGHTS RESERVED.</small></p></footer>
+<dialog id="login"><h2 id="title">Login</h2><form id="lf"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (6+ characters)" minlength="6" required><button class="dark" id="go" style="width:100%">Login</button></form><button id="google" style="width:100%;margin:8px 0">Continue with Google</button><p><a href="#" id="swap" style="font-weight:600"></a></p><p id="msg" role="alert"></p><button onclick="login.close()">Close</button></dialog>
+<dialog id="side"><img id="big" alt=""><h3 id="pn"></h3><p id="pe"></p><label class="btn">Upload photo<input id="pic" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button id="me">My details</button><a class="btn" id="adm" href="#admin" onclick="side.close()">Admin panel</a><button id="out">Logout</button><button onclick="side.close()">Close</button><p id="pmsg" role="alert"></p></dialog>
+<dialog id="prof"><h2>Your delivery details</h2><p>Fill now, or skip and add later.</p><form id="df"><input name="name" placeholder="Full name"><input name="dob" placeholder="Date of birth" type="text" onfocus="this.type='date'"><input name="phone" placeholder="Phone number" type="tel"><input name="address" placeholder="House / street address"><input name="place" placeholder="Place / city"><input name="state" placeholder="State"><input name="pincode" placeholder="PIN code" inputmode="numeric"><button class="dark">Save</button> <button type="button" onclick="prof.close()">Skip</button><p id="dmsg" role="alert"></p></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://hhrsxvcmhmyrbzlcskmk.supabase.co','sb_publishable_Zq4gmk__9OfSZk3FwPFmnQ_bxUYHabw',{auth:{flowType:'pkce'}}),PHONE='919539272225';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let items=[],bag=JSON.parse(localStorage.bag||'[]'),session=null,isAdmin=false,failed='';
+if(location.search.includes('utm_'))history.replaceState(null,'',location.pathname+location.hash);
+const find=id=>items.find(p=>p.id==id),now=p=>p.offer_price??p.price;
+const cost=p=>now(p)==null?'Ask price on WhatsApp':(p.offer_price!=null&&p.price!=null?`<s>₹${p.price}</s>`:'')+`<b>₹${now(p)}</b>`+(p.offer_price!=null&&p.price>p.offer_price?` <small>${Math.round(100-p.offer_price*100/p.price)}% off</small>`:'');
+const grid=a=>`<div class="grid">${a.map(p=>`<div><a href="#product/${p.id}"><img src="${esc(p.image_url)}" alt="${esc(p.name)}"><h3>${esc(p.name)}</h3></a><p>${cost(p)}</p><a class="btn" href="#product/${p.id}">Add to cart</a></div>`).join('')||'<p>No products yet.</p>'}</div>`;
+function wa(list){let total=0,ask=false;const base=location.origin+location.pathname;
+const lines=list.map(([id,size],n)=>{const p=find(id),r=now(p);r==null?ask=true:total+=+r;
+return`${n+1}. ${p.name}\nPhoto: ${new URL(p.image_url,base).href}\nSize: ${size}\nPrice: ${r==null?'please confirm':'₹'+r}\nProduct: ${base}#product/${id}`});
+const t=`Hi MALKUZS, new order:\n\n${lines.join('\n\n')}\n\nTotal: ₹${total}${ask?' + items to be confirmed':''}`;
+const c=profile,who_=c?`\n\nCustomer: ${[c.name,c.phone,c.address,c.place,c.state,c.pincode].filter(Boolean).join(', ')}${c.dob?'\nDOB: '+c.dob:''}`:'';
+location.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(t+who_+(session?'\nEmail: '+session.user.email:''))}`}
+let size='';
+function pick(el){size=el.textContent;for(const b of el.parentNode.children)b.classList.toggle('dark',b==el)}
+function act(id,buy){if(!size)return $('note').textContent='Please select a size.';if(buy)return wa([[id,size]]);bag.push([id,size]);save();$('note').textContent='Added to cart.'}
+function save(){localStorage.bag=JSON.stringify(bag);$('count').textContent=bag.length}
+function render(){const[page,id]=(location.hash.slice(1)||'home').split('/'),v=$('view');size='';
+for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.hash=='#'+page);
+account();bag=bag.filter(b=>failed||!items.length||find(b[0]));save();
+if(failed)return v.innerHTML=`<p>Could not load products. Reload the page. (${esc(failed)})</p>`;
+if(page=='product'){const p=find(id);v.innerHTML=p?`<div class="two"><img src="${esc(p.image_url)}" alt="${esc(p.name)}"><div><h1>${esc(p.name)}</h1><p>${cost(p)}</p><p>${esc(p.description)}</p><p>Select size</p><div class="sizes">${['S','M','L','XL','XXL'].map(s=>`<button onclick="pick(this)">${s}</button>`).join('')}</div><p><button onclick="act(${p.id})">Add to cart</button> <button class="dark" onclick="act(${p.id},1)">Buy now</button></p><p id="note" role="status"></p></div></div>`:'<p>Product not found.</p>'}
+else if(page=='cart'){const l=bag.filter(b=>find(b[0]));v.innerHTML='<h2>Your cart</h2>'+(l.map(([i,s],n)=>`<div class="row"><img src="${esc(find(i).image_url)}" alt=""><span>${esc(find(i).name)}, size ${esc(s)}</span>${cost(find(i))}<button onclick="bag.splice(${n},1);render()">Remove</button></div>`).join('')+(l.length?'<p><button class="dark" onclick="wa(bag)">Buy now</button></p>':'<p>Your cart is empty. <a class="btn" href="#collection">Shop collection</a></p>'))}
+else if(page=='collection')v.innerHTML=grid(items);
+else if(page=='new')v.innerHTML=grid(items.filter(p=>p.is_new));
+else if(page=='admin')admin(v);
+else v.innerHTML=`<div class="tabs"><a href="#collection">Collection</a><a href="#new">New arrivals</a></div><h2>T-shirts</h2>`+grid(items);
+banner(page=='home');
+scrollTo(0,0)}
+const BG={'IMG_3090.png': '#4a4946', 'IMG_2610.jpeg': '#d0d0d0', 'IMG_2611.jpeg': '#d0d0d0'};
+let timer,slide=0;
+function banner(on){const b=$('banner');clearInterval(timer);b.hidden=!on;if(!on)return;
+const list=[['WEAR YOUR IDENTITY.','Designed for those who stand apart.','IMG_3090.png','collection','Shop collection'],['NEW ARRIVALS','Discover premium everyday essentials.','IMG_2610.jpeg','new','Shop new'],['PREMIUM EVERYDAY WEAR','Explore the MALKUZS collection.','IMG_2611.jpeg','collection','Explore']];
+b.innerHTML=list.map(([h,t,i,to,c])=>`<div class="slide ${i.endsWith('png')?'':'light'}" style="background:${BG[i]}"><div><h1>${h}</h1><p>${t}</p><a class="btn" href="#${to}">${c}</a></div><img src="${i}" alt=""></div>`).join('')+'<div id="dots">'+list.map((x,n)=>`<button aria-label="Slide ${n+1}" onclick="show(${n})"></button>`).join('')+'</div>';
+show(slide);timer=setInterval(()=>show(slide+1),4000)}
+function show(n){const a=document.querySelectorAll('.slide');slide=n%a.length;a.forEach((e,i)=>{e.classList.toggle('show',i==slide);$('dots').children[i].classList.toggle('dark',i==slide)})}
+function admin(v){if(!isAdmin)return v.innerHTML=session?'<p>This account does not have admin access.</p>':'<p>Login to manage products.</p><button class="dark" onclick="openAuth()">Login</button>';
+v.innerHTML=`<h2>Admin panel</h2><form id="pf" onsubmit="saveProduct(event)" style="max-width:480px"><input name="id" type="hidden"><input name="name" placeholder="Product name" required><input name="price" type="number" min="0" placeholder="Original price ₹ (shown struck through)"><input name="offer_price" type="number" min="0" placeholder="Offer price ₹ (selling price)"><textarea name="description" placeholder="Details: fabric, fit"></textarea><label><input name="is_new" type="checkbox" checked>Show in New arrivals</label><input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="dark">Save product</button> <button type="reset" onclick="this.form.elements.id.value=''">Clear</button></form>`+items.map(p=>`<div class="row"><img src="${esc(p.image_url)}" alt=""><span>${esc(p.name)}</span>${cost(p)}<button onclick="edit(${p.id})">Edit</button><button onclick="del(${p.id})">Delete</button></div>`).join('')}
+function edit(id){const p=find(id),f=$('pf').elements;for(const k of['id','name','price','offer_price','description'])f[k].value=p[k]??'';f.is_new.checked=p.is_new;scrollTo(0,0)}
+async function saveProduct(e){e.preventDefault();const f=e.target.elements,num=x=>x.value===''?null:+x.value,id=f.id.value,file=f.photo.files[0];
+const row={name:f.name.value,price:num(f.price),offer_price:num(f.offer_price),description:f.description.value,is_new:f.is_new.checked};
+if(!id&&!file)return alert('Choose a photo.');
+if(file){const path=crypto.randomUUID()+'.'+file.name.split('.').pop(),s=db.storage.from('photos'),{error}=await s.upload(path,file);if(error)return alert(error.message);row.image_url=s.getPublicUrl(path).data.publicUrl}
+const t=db.from('products'),{error}=id?await t.update(row).eq('id',id):await t.insert(row);if(error)return alert(error.message);alert('Product saved.');load()}
+async function del(id){if(!confirm('Delete this product?'))return;const url=find(id).image_url,{error}=await db.from('products').delete().eq('id',id);if(error)return alert(error.message);if(url.includes('/photos/'))await db.storage.from('photos').remove([url.split('/photos/')[1]]);load()}
+async function load(){const{data,error}=await db.from('products').select().order('id',{ascending:false});failed=error?error.message:'';items=data||[];render()}
+async function who(){session=(await db.auth.getSession()).data.session;isAdmin=!!session&&(await db.rpc('is_admin')).data===true;profile=session?(await db.from('profiles').select().maybeSingle()).data:null}
+let signup=false;const home=()=>location.origin+location.pathname;
+function openAuth(up=false){signup=up;$('title').textContent=$('go').textContent=up?'Sign up':'Login';$('swap').textContent=up?'Already have an account? Login':'New here? Sign up';$('msg').textContent='';if(!login.open)login.showModal()}
+let profile=null;
+function openProfile(){for(const e of $('df').elements)if(e.name)e.value=profile?.[e.name]??(e.name=='name'?meta().full_name||'':'');$('dmsg').textContent='';if(!prof.open)prof.showModal()}
+async function done(){login.close();await who();render();if(isAdmin)location.hash='admin';else if(!profile?.phone)openProfile()}
+$('me').onclick=()=>{side.close();openProfile()};
+$('df').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.dob=v.dob||null;v.id=session.user.id;const{error}=await db.from('profiles').upsert(v);if(error)return $('dmsg').textContent=error.message;profile={...profile,...v};if(v.name)await db.auth.updateUser({data:{full_name:v.name,display_name:v.name}});account();prof.close()};
+$('up').onclick=()=>openAuth(true);$('swap').onclick=e=>{e.preventDefault();openAuth(!signup)};
+$('auth').onclick=()=>openAuth();
+const meta=()=>session?.user.user_metadata||{},uname=()=>profile?.name||meta().full_name||session?.user.email.split('@')[0]||'';
+function account(){$('auth').hidden=$('up').hidden=!!session;$('av').hidden=!session;$('adm').hidden=!isAdmin;if(!session)return;
+const letter=(uname()[0]||'M').toUpperCase().replace(/[<&]/,'M');
+const src=profile?.avatar||meta().avatar_url||'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#000"/><text x="20" y="27" font-size="20" fill="#fff" text-anchor="middle" font-family="sans-serif">${letter}</text></svg>`);
+$('avi').src=$('big').src=src;$('pn').textContent=uname();$('pe').textContent=session.user.email}
+$('av').onclick=()=>{$('pmsg').textContent='';side.showModal()};
+$('out').onclick=async()=>{side.close();await db.auth.signOut();await who();location.hash='home';render()};
+$('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('pmsg').textContent='Uploading...';const st=db.storage.from('avatars'),path=`${session.user.id}/${Date.now()}.${f.name.split('.').pop()}`;
+let{error}=await st.upload(path,f);const avatar=!error&&st.getPublicUrl(path).data.publicUrl;if(avatar)({error}=await db.from('profiles').upsert({id:session.user.id,avatar}));
+if(error)return $('pmsg').textContent=error.message;profile={...profile,avatar};account();$('pmsg').textContent='Photo saved.'};
+$('lf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));$('msg').textContent='Please wait...';
+let{data,error}=signup?await db.auth.signUp({...v,options:{emailRedirectTo:home()}}):await db.auth.signInWithPassword(v);
+if(signup&&(error?.message.includes('already')||data?.user?.identities?.length===0)){({data,error}=await db.auth.signInWithPassword(v));if(error){openAuth(false);return $('msg').textContent='You already have an account. Please login.'}}
+if(error)return $('msg').textContent=error.message.includes('Invalid login')?'Wrong password, or no account yet. New here? Sign up first.':error.message;
+if(!data.session)return $('msg').textContent='Account created. Open the confirmation link in your email, then login.';e.target.reset();done()};
+$('google').onclick=async()=>{if(location.protocol=='file:')return $('msg').textContent='Google login works only on the live website.';
+const r=await fetch(db.supabaseUrl+'/auth/v1/settings',{headers:{apikey:db.supabaseKey}}).then(r=>r.json()).catch(()=>null);
+if(!r?.external?.google)return $('msg').textContent='Google login is not switched on yet.';
+const{error}=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:home()}});if(error)$('msg').textContent=error.message};
+onhashchange=render;save();who().then(load);
+</script></body></html>
