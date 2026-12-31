@@ -26,13 +26,16 @@ header{background:#fff;color:#000;border-color:#ddd}header button{background:#ff
 .slide img{width:auto;max-width:100%;height:100%;justify-self:center;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
 [hidden]{display:none!important}.slide{padding:0 0 0 6vw}.grid img{background:#d0d0d0}@media(max-width:700px){.slide{padding:0 0 30px}}
 .slide.light{color:#000}.slide.light .btn{background:#000;color:#fff}
+header #av{padding:0;border:0;border-radius:50%;margin-left:6px}#avi{width:40px;height:40px;border-radius:50%;object-fit:cover}
+#side{margin:76px 12px auto auto;width:min(300px,90vw);text-align:center}#side .btn,#side button{display:block;width:100%;margin:8px 0;text-align:center}#big{width:96px;height:96px;border-radius:50%;object-fit:cover;margin:auto}
 </style></head><body>
-<header><a class="logo" href="#home">MALKUZS</a><span style="margin-left:auto"></span><button id="me" hidden>My details</button><a id="adm" href="#admin" hidden>Admin</a><button id="up">Sign up</button><button id="auth">Login</button>
-<a class="cart" href="#cart" aria-label="Cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="count">0</b></a></header>
+<header><a class="logo" href="#home">MALKUZS</a><span style="margin-left:auto"></span><button id="up">Sign up</button><button id="auth">Login</button>
+<a class="cart" href="#cart" aria-label="Cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 3h3l3 12h10l3-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="count">0</b></a><button id="av" aria-label="My profile" hidden><img id="avi" alt=""></button></header>
 <section id="banner" hidden></section>
 <main id="view"></main>
 <footer><div class="cols"><div><b>MALKUZS</b><br>PREMIUM EVERYDAY WEAR</div><div><b>Shop</b><a href="#collection">Collection</a><a href="#new">New arrivals</a><a href="#cart">Cart</a></div><div><b>Contact us</b><a id="walink">WhatsApp</a>Email, address and Instagram: coming soon</div></div><p style="text-align:center"><small>© <span id="year"></span> MALKUZS. ALL RIGHTS RESERVED.</small></p></footer>
 <dialog id="login"><h2 id="title">Login</h2><form id="lf"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" placeholder="Password (6+ characters)" minlength="6" required><button class="dark" id="go" style="width:100%">Login</button></form><button id="google" style="width:100%;margin:8px 0">Continue with Google</button><p><a href="#" id="swap" style="font-weight:600"></a></p><p id="msg" role="alert"></p><button onclick="login.close()">Close</button></dialog>
+<dialog id="side"><img id="big" alt=""><h3 id="pn"></h3><p id="pe"></p><label class="btn">Upload photo<input id="pic" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button id="me">My details</button><a class="btn" id="adm" href="#admin" onclick="side.close()">Admin panel</a><button id="out">Logout</button><button onclick="side.close()">Close</button><p id="pmsg" role="alert"></p></dialog>
 <dialog id="prof"><h2>Your delivery details</h2><p>Fill now, or skip and add later.</p><form id="df"><input name="name" placeholder="Full name"><input name="dob" placeholder="Date of birth" type="text" onfocus="this.type='date'"><input name="phone" placeholder="Phone number" type="tel"><input name="address" placeholder="House / street address"><input name="place" placeholder="Place / city"><input name="state" placeholder="State"><input name="pincode" placeholder="PIN code" inputmode="numeric"><button class="dark">Save</button> <button type="button" onclick="prof.close()">Skip</button><p id="dmsg" role="alert"></p></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.js"></script>
 <script>
@@ -55,7 +58,7 @@ function act(id,buy){if(!size)return $('note').textContent='Please select a size
 function save(){localStorage.bag=JSON.stringify(bag);$('count').textContent=bag.length}
 function render(){const[page,id]=(location.hash.slice(1)||'home').split('/'),v=$('view');size='';
 for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.hash=='#'+page);
-$('auth').textContent=session?'Logout':'Login';$('up').hidden=!!session;$('me').hidden=!session;$('adm').hidden=!isAdmin;bag=bag.filter(b=>failed||!items.length||find(b[0]));save();
+account();bag=bag.filter(b=>failed||!items.length||find(b[0]));save();
 if(failed)return v.innerHTML=`<p>Could not load products. Reload the page. (${esc(failed)})</p>`;
 if(page=='product'){const p=find(id);v.innerHTML=p?`<div class="two"><img src="${esc(p.image_url)}" alt="${esc(p.name)}"><div><h1>${esc(p.name)}</h1><p>${cost(p)}</p><p>${esc(p.description)}</p><p>Select size</p><div class="sizes">${['S','M','L','XL','XXL'].map(s=>`<button onclick="pick(this)">${s}</button>`).join('')}</div><p><button onclick="act(${p.id})">Add to cart</button> <button class="dark" onclick="act(${p.id},1)">Buy now</button></p><p id="note" role="status"></p></div></div>`:'<p>Product not found.</p>'}
 else if(page=='cart'){const l=bag.filter(b=>find(b[0]));v.innerHTML='<h2>Your cart</h2>'+(l.map(([i,s],n)=>`<div class="row"><img src="${esc(find(i).image_url)}" alt=""><span>${esc(find(i).name)}, size ${esc(s)}</span>${cost(find(i))}<button onclick="bag.splice(${n},1);render()">Remove</button></div>`).join('')+(l.length?'<p><button class="dark" onclick="wa(bag)">Buy now</button></p>':'<p>Your cart is empty. <a class="btn" href="#collection">Shop collection</a></p>'))}
@@ -86,12 +89,22 @@ async function who(){session=(await db.auth.getSession()).data.session;isAdmin=!
 let signup=false;const home=()=>location.origin+location.pathname;
 function openAuth(up=false){signup=up;$('title').textContent=$('go').textContent=up?'Sign up':'Login';$('swap').textContent=up?'Already have an account? Login':'New here? Sign up';$('msg').textContent='';if(!login.open)login.showModal()}
 let profile=null;
-function openProfile(){for(const e of $('df').elements)if(e.name)e.value=profile?.[e.name]??'';$('dmsg').textContent='';if(!prof.open)prof.showModal()}
-async function done(){login.close();await who();render();if(isAdmin)location.hash='admin';else if(!profile)openProfile()}
-$('me').onclick=openProfile;
-$('df').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.dob=v.dob||null;v.id=session.user.id;const{error}=await db.from('profiles').upsert(v);if(error)return $('dmsg').textContent=error.message;profile=v;prof.close()};
+function openProfile(){for(const e of $('df').elements)if(e.name)e.value=profile?.[e.name]??(e.name=='name'?meta().full_name||'':'');$('dmsg').textContent='';if(!prof.open)prof.showModal()}
+async function done(){login.close();await who();render();if(isAdmin)location.hash='admin';else if(!profile?.phone)openProfile()}
+$('me').onclick=()=>{side.close();openProfile()};
+$('df').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));v.dob=v.dob||null;v.id=session.user.id;const{error}=await db.from('profiles').upsert(v);if(error)return $('dmsg').textContent=error.message;profile={...profile,...v};if(v.name)await db.auth.updateUser({data:{full_name:v.name,display_name:v.name}});account();prof.close()};
 $('up').onclick=()=>openAuth(true);$('swap').onclick=e=>{e.preventDefault();openAuth(!signup)};
-$('auth').onclick=async()=>{if(!session)return openAuth();await db.auth.signOut();await who();location.hash='home';render()};
+$('auth').onclick=()=>openAuth();
+const meta=()=>session?.user.user_metadata||{},uname=()=>profile?.name||meta().full_name||session?.user.email.split('@')[0]||'';
+function account(){$('auth').hidden=$('up').hidden=!!session;$('av').hidden=!session;$('adm').hidden=!isAdmin;if(!session)return;
+const letter=(uname()[0]||'M').toUpperCase().replace(/[<&]/,'M');
+const src=profile?.avatar||meta().avatar_url||'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" fill="#000"/><text x="20" y="27" font-size="20" fill="#fff" text-anchor="middle" font-family="sans-serif">${letter}</text></svg>`);
+$('avi').src=$('big').src=src;$('pn').textContent=uname();$('pe').textContent=session.user.email}
+$('av').onclick=()=>{$('pmsg').textContent='';side.showModal()};
+$('out').onclick=async()=>{side.close();await db.auth.signOut();await who();location.hash='home';render()};
+$('pic').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('pmsg').textContent='Uploading...';const st=db.storage.from('avatars'),path=`${session.user.id}/${Date.now()}.${f.name.split('.').pop()}`;
+let{error}=await st.upload(path,f);const avatar=!error&&st.getPublicUrl(path).data.publicUrl;if(avatar)({error}=await db.from('profiles').upsert({id:session.user.id,avatar}));
+if(error)return $('pmsg').textContent=error.message;profile={...profile,avatar};account();$('pmsg').textContent='Photo saved.'};
 $('lf').onsubmit=async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target));$('msg').textContent='Please wait...';
 let{data,error}=signup?await db.auth.signUp({...v,options:{emailRedirectTo:home()}}):await db.auth.signInWithPassword(v);
 if(signup&&(error?.message.includes('already')||data?.user?.identities?.length===0)){({data,error}=await db.auth.signInWithPassword(v));if(error){openAuth(false);return $('msg').textContent='You already have an account. Please login.'}}
